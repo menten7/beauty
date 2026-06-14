@@ -10,7 +10,7 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-[88vh] items-center overflow-hidden"
     >
-      {/* Hintergrundbild (Platzhalter) */}
+      {/* Hero-Hintergrundbild */}
       <img
         src="/placeholder-hero.jpg"
         alt="Braut mit natürlichem Make-up vor weichem, hellem Hintergrund"
@@ -31,7 +31,9 @@ export default function Hero() {
           </span>
 
           <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl">
-            Euer schönster Moment –
+            {/* Geschütztes Leerzeichen vor dem Gedankenstrich, damit dieser
+                nie allein in einer Zeile umbricht (Desktop & Mobile). */}
+            Euer schönster Moment&nbsp;&ndash;
             <span className="block text-nude-dark">strahlend in Koblenz.</span>
           </h1>
 
