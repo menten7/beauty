@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Platz für die sticky Navbar beim Anspringen von Ankern */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    /* Verhindert horizontales Scrollen auf dem Handy */
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-ink;
+  }
+}
+
+@layer components {
+  /* Touch-freundlicher Primär-Button (min. 44px Höhe) */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full
+      bg-nude-dark px-6 py-3 text-sm font-medium tracking-wide text-white
+      shadow-soft transition-all duration-300 hover:bg-ink hover:shadow-card
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full
+      border border-nude-dark/40 bg-transparent px-6 py-3 text-sm font-medium
+      tracking-wide text-ink transition-all duration-300 hover:border-nude-dark
+      hover:bg-nude-light/50
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-gold;
+  }
+
+  /* Einheitlicher Innenabstand der Sections (Mobile-First) */
+  .section-padding {
+    @apply px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28;
+  }
+
+  /* Zentrierter Inhalts-Container */
+  .container-narrow {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  /* Kleines, goldenes Label über den Section-Überschriften */
+  .eyebrow {
+    @apply mb-3 inline-block text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark;
+  }
+}
+
+/* Reduzierte Bewegung respektieren (Barrierefreiheit) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
